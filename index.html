@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Carlos y Dianik te invitan a su boda el 11 de marzo de 2027 en Bayamo, Cuba. Consulta el cronograma, el código de vestimenta, la ubicación y confirma tu asistencia.">
+  <meta name="theme-color" content="#FAFAFA">
+  <meta name="color-scheme" content="light">
+  <title>Carlos &amp; Dianik · Nuestra Boda · 11 de marzo de 2027</title>
+
+  <!-- Favicon: monograma "C&D" incrustado como SVG (no requiere archivos adicionales) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23FAFAFA'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia, serif' font-size='24' font-style='italic' fill='%238A6A2F'%3EC%26amp%3BD%3C/text%3E%3C/svg%3E">
+
+  <!-- Tipografías de Google Fonts: Cormorant Garamond (títulos) y Montserrat (texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap">
+
+  <!-- Hoja de estilos propia -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Clase "js" en <html>: las animaciones de aparición solo se activan si JavaScript está disponible -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Lógica propia, cargada con "defer" para no bloquear el renderizado -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Enlace de salto para usuarios de teclado y lectores de pantalla -->
+  <a class="saltar-enlace" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <!-- ============================================================
+       ENCABEZADO FIJO: monograma, navegación (escritorio) y acceso rápido a la confirmación
+       ============================================================ -->
+  <header class="encabezado" id="encabezado">
+    <div class="contenedor encabezado__interior">
+      <a class="monograma" href="#inicio" aria-label="Carlos y Dianik, ir al inicio">
+        C<span class="monograma__y" aria-hidden="true">&amp;</span>D
+      </a>
+
+      <nav class="navegacion" aria-label="Navegación principal">
+        <ul class="navegacion__lista">
+          <li><a href="#cuenta-regresiva">Cuenta regresiva</a></li>
+          <li><a href="#cronograma">Cronograma</a></li>
+          <li><a href="#vestimenta">Vestimenta</a></li>
+          <li><a href="#ubicacion">Ubicación</a></li>
+        </ul>
+      </nav>
+
+      <a class="boton boton--pequeno" href="#confirmacion">Confirmar</a>
+    </div>
+  </header>
+
+  <main id="contenido-principal" tabindex="-1">
+
+    <!-- ============================================================
+         1. PORTADA (HERO): nombres, fecha, frase emotiva y botón de desplazamiento
+         ============================================================ -->
+    <section class="portada" id="inicio" aria-labelledby="titulo-portada">
+      <div class="portada__contenido">
+
+        <!-- Ornamento decorativo: diamante con puntos y líneas doradas -->
+        <div class="ornamento portada__ornamento" aria-hidden="true">
+          <svg viewBox="0 0 160 16" fill="none" stroke="currentColor" stroke-width="1" focusable="false">
+            <path d="M0 8h58" opacity=".55"/>
+            <path d="M102 8h58" opacity=".55"/>
+            <circle cx="70" cy="8" r="1.6" fill="currentColor" stroke="none"/>
+            <path d="M80 2.5 85.5 8 80 13.5 74.5 8Z"/>
+            <circle cx="90" cy="8" r="1.6" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+
+        <p class="portada__antetitulo">Nos casamos</p>
+
+        <h1 class="portada__nombres" id="titulo-portada">
+          <span class="portada__nombre">Carlos</span>
+          <span class="portada__y">&amp;</span>
+          <span class="portada__nombre">Dianik</span>
+        </h1>
+
+        <!-- Fecha del evento: el atributo datetime permite cambiarla fácilmente -->
+        <div class="portada__fecha">
+          <span class="portada__linea" aria-hidden="true"></span>
+          <time datetime="2027-03-11T17:00">11 · 03 · 2027</time>
+          <span class="portada__linea" aria-hidden="true"></span>
+        </div>
+
+        <p class="portada__lugar">Bayamo, Cuba</p>
+
+        <p class="portada__frase">«Dos almas, un mismo latido: hoy comienza el resto de nuestra vida.»</p>
+
+        <!-- Botón que desplaza suavemente hasta la cuenta regresiva (scroll suave definido en CSS) -->
+        <a class="boton boton--deslizar" href="#cuenta-regresiva">
+          Desliza hacia abajo
+          <svg class="portada__flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         2. CUENTA REGRESIVA: el JavaScript actualiza días, horas, minutos y segundos
+         ============================================================ -->
+    <section class="seccion seccion--alterna" id="cuenta-regresiva" aria-labelledby="titulo-cuenta">
+      <div class="contenedor">
+        <header class="seccion__cabecera revelar">
+          <p class="seccion__etiqueta">Falta muy poco</p>
+          <h2 class="seccion__titulo" id="titulo-cuenta">Cuenta regresiva</h2>
+          <div class="ornamento" aria-hidden="true">
+            <svg viewBox="0 0 160 16" fill="none" stroke="currentColor" stroke-width="1" focusable="false">
+              <path d="M0 8h58" opacity=".55"/>
+              <path d="M102 8h58" opacity=".55"/>
+              <circle cx="70" cy="8" r="1.6" fill="currentColor" stroke="none"/>
+              <path d="M80 2.5 85.5 8 80 13.5 74.5 8Z"/>
+              <circle cx="90" cy="8" r="1.6" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
+        </header>
+
+        <!-- role="timer" indica a las tecnologías de apoyo que los números cambian solos -->
+        <div class="cuenta revelar" role="timer" aria-label="Tiempo restante para el inicio de la ceremonia">
+          <div class="cuenta__bloque">
+            <span class="cuenta__numero" data-unidad="dias">00</span>
+            <span class="cuenta__unidad">Días</span>
+          </div>
+          <div class="cuenta__bloque">
+            <span class="cuenta__numero" data-unidad="horas">00</span>
+            <span class="cuenta__unidad">Horas</span>
+          </div>
+          <div class="cuenta__bloque">
+            <span class="cuenta__numero" data-unidad="minutos">00</span>
+            <span class="cuenta__unidad">Minutos</span>
+          </div>
+          <div class="cuenta__bloque">
+            <span class="cuenta__numero" data-unidad="segundos">00</span>
+            <span class="cuenta__unidad">Segundos</span>
+          </div>
+        </div>
+
+        <!-- Mensaje que aparece cuando llega el gran día -->
+        <p class="cuenta__mensaje" id="mensaje-cuenta" role="status"></p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. CRONOGRAMA: línea de tiempo vertical con los momentos de la celebración
+         ============================================================ -->
+    <section class="seccion" id="cronograma" aria-labelledby="titulo-cronograma">
+      <div class="contenedor">
+        <header class="seccion__cabecera revelar">
+          <p class="seccion__etiqueta">El gran día</p>
+          <h2 class="seccion__titulo" id="titulo-cronograma">Cronograma</h2>
+          <div class="ornamento" aria-hidden="true">
+            <svg viewBox="0 0 160 16" fill="none" stroke="currentColor" stroke-width="1" focusable="false">
+              <path d="M0 8h58" opacity=".55"/>
+              <path d="M102 8h58" opacity=".55"/>
+              <circle cx="70" cy="8" r="1.6" fill="currentColor" stroke="none"/>
+              <path d="M80 2.5 85.5 8 80 13.5 74.5 8Z"/>
+              <circle cx="90" cy="8" r="1.6" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
+          <p class="seccion__descripcion">Acompáñanos en cada momento de esta noche tan especial.</p>
+        </header>
+
+        <ol class="linea-tiempo">
+          <!-- 17:00 · Ceremonia -->
+          <li class="linea-tiempo__item revelar">
+            <span class="linea-tiempo__marcador" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <circle cx="9" cy="14.5" r="5"/>
+                <circle cx="15" cy="14.5" r="5"/>
+                <path d="M12 2 14.2 4.7 12 7.4 9.8 4.7Z"/>
+              </svg>
+            </span>
+            <time class="linea-tiempo__hora" datetime="17:00">17:00</time>
+            <h3 class="linea-tiempo__titulo">Ceremonia</h3>
+            <p class="linea-tiempo__texto">Nos daremos el «sí» ante nuestras familias y amigos, en el inicio de nuestra vida juntos.</p>
+          </li>
+
+          <!-- 18:30 · Cóctel -->
+          <li class="linea-tiempo__item revelar">
+            <span class="linea-tiempo__marcador" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M4.5 4.5h15L12 13 4.5 4.5Z"/>
+                <path d="M12 13v6.5"/>
+                <path d="M8 19.5h8"/>
+              </svg>
+            </span>
+            <time class="linea-tiempo__hora" datetime="18:30">18:30</time>
+            <h3 class="linea-tiempo__titulo">Cóctel</h3>
+            <p class="linea-tiempo__texto">Un brindis, las primeras fotografías y un rato para compartir entre todos.</p>
+          </li>
+
+          <!-- 20:00 · Cena y Fiesta -->
+          <li class="linea-tiempo__item revelar">
+            <span class="linea-tiempo__marcador" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M9 18V5l11-2v13"/>
+                <circle cx="6" cy="18" r="3"/>
+                <circle cx="17" cy="16" r="3"/>
+              </svg>
+            </span>
+            <time class="linea-tiempo__hora" datetime="20:00">20:00</time>
+            <h3 class="linea-tiempo__titulo">Cena y Fiesta</h3>
+            <p class="linea-tiempo__texto">Una noche de cena, baile y celebración para recordar siempre.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. CÓDIGO DE VESTIMENTA: iconos minimalistas, indicaciones y paleta sugerida
+         ============================================================ -->
+    <section class="seccion seccion--alterna" id="vestimenta" aria-labelledby="titulo-vestimenta">
+      <div class="contenedor">
+        <header class="seccion__cabecera revelar">
+          <p class="seccion__etiqueta">Código de vestimenta</p>
+          <h2 class="seccion__titulo" id="titulo-vestimenta">Formal / Elegante</h2>
+          <div class="ornamento" aria-hidden="true">
+            <svg viewBox="0 0 160 16" fill="none" stroke="currentColor" stroke-width="1" focusable="false">
+              <path d="M0 8h58" opacity=".55"/>
+              <path d="M102 8h58" opacity=".55"/>
+              <circle cx="70" cy="8" r="1.6" fill="currentColor" stroke="none"/>
+              <path d="M80 2.5 85.5 8 80 13.5 74.5 8Z"/>
+              <circle cx="90" cy="8" r="1.6" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
+          <p class="seccion__descripcion">Queremos que disfrutes de una noche inolvidable y luzcas impecable. Te pedimos vestir de etiqueta.</p>
+        </header>
+
+        <div class="vestimenta__rejilla">
+          <!-- Tarjeta: Ellas -->
+          <article class="vestimenta__tarjeta revelar">
+            <span class="vestimenta__icono" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M12 3.5c1.3 1.6 2.6 2.3 4 2.3s2.7-.7 4-2.3"/>
+                <path d="M12 3.5 13.5 13 8 28.5h16L18.5 13 20 3.5"/>
+                <path d="M13.5 13h5"/>
+              </svg>
+            </span>
+            <h3>Ellas</h3>
+            <p>Vestido de cóctel o largo, en tonos sobrios y elegantes. Complementos discretos y zapatos de tacón o planos.</p>
+          </article>
+
+          <!-- Tarjeta: Ellos -->
+          <article class="vestimenta__tarjeta revelar">
+            <span class="vestimenta__icono" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M11.5 4 4.5 6.8 6 15.8l2.5-.9V28h15V14.9l2.5.9 1.5-9L20.5 4"/>
+                <path d="M11.5 4 16 14l4.5-10"/>
+                <path d="M16 14v14"/>
+              </svg>
+            </span>
+            <h3>Ellos</h3>
+            <p>Traje formal en tono oscuro, camisa de vestir y corbata o corbatín. Zapatos de vestir en cuero.</p>
+          </article>
+        </div>
+
+        <!-- Paleta de colores sugerida: cada muestra usa la variable --tono -->
+        <div class="paleta revelar">
+          <h3 class="paleta__titulo">Paleta sugerida</h3>
+          <p class="paleta__nota">Tonos que armonizan con la celebración.</p>
+          <ul class="paleta__lista">
+            <li class="paleta__elemento">
+              <span class="paleta__muestra" style="--tono: #EFE9DC" aria-hidden="true"></span>
+              <span class="paleta__nombre">Marfil</span>
+            </li>
+            <li class="paleta__elemento">
+              <span class="paleta__muestra" style="--tono: #D8C3A0" aria-hidden="true"></span>
+              <span class="paleta__nombre">Arena</span>
+            </li>
+            <li class="paleta__elemento">
+              <span class="paleta__muestra" style="--tono: #C5A059" aria-hidden="true"></span>
+              <span class="paleta__nombre">Dorado champán</span>
+            </li>
+            <li class="paleta__elemento">
+              <span class="paleta__muestra" style="--tono: #93A08B" aria-hidden="true"></span>
+              <span class="paleta__nombre">Salvia</span>
+            </li>
+            <li class="paleta__elemento">
+              <span class="paleta__muestra" style="--tono: #3A3936" aria-hidden="true"></span>
+              <span class="paleta__nombre">Carbón</span>
+            </li>
+          </ul>
+          <p class="paleta__nota">El blanco y el marfil quedan reservados para la novia.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5. UBICACIÓN: lugar, dirección, mapa embebido (carga diferida) y botón a Google Maps
+         ============================================================ -->
+    <section class="seccion" id="ubicacion" aria-labelledby="titulo-ubicacion">
+      <div class="contenedor">
+        <header class="seccion__cabecera revelar">
+          <p class="seccion__etiqueta">Dónde y cuándo</p>
+          <h2 class="seccion__titulo" id="titulo-ubicacion">Ubicación</h2>
+          <div class="ornamento" aria-hidden="true">
+            <svg viewBox="0 0 160 16" fill="none" stroke="currentColor" stroke-width="1" focusable="false">
+              <path d="M0 8h58" opacity=".55"/>
+              <path d="M102 8h58" opacity=".55"/>
+              <circle cx="70" cy="8" r="1.6" fill="currentColor" stroke="none"/>
+              <path d="M80 2.5 85.5 8 80 13.5 74.5 8Z"/>
+              <circle cx="90" cy="8" r="1.6" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
+        </header>
+
+        <div class="ubicacion__contenido revelar">
+          <h3 class="ubicacion__lugar">Salón de Eventos El Bayamés</h3>
+          <address class="ubicacion__direccion">Bayamo, Granma · Cuba</address>
+
+          <!-- Mapa de Google embebido (no requiere clave de API).
+               loading="lazy" retrasa su carga hasta que el invitado se acerca a esta sección -->
+          <div class="ubicacion__mapa">
+            <iframe
+              src="https://www.google.com/maps?q=Bayamo%2C%20Granma%2C%20Cuba&amp;hl=es&amp;z=14&amp;output=embed"
+              title="Mapa de Bayamo, Granma, Cuba"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen></iframe>
+          </div>
+
+          <div class="ubicacion__acciones">
+            <!-- Enlace directo que abre Google Maps (o su app en el móvil) con la ruta -->
+            <a class="boton boton--perfilado" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sal%C3%B3n+de+Eventos+El+Bayam%C3%A9s%2C+Bayamo%2C+Granma%2C+Cuba" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              Cómo llegar
+            </a>
+            <p class="ubicacion__nota">Ceremonia a las 17:00 h · Cena y fiesta a las 20:00 h</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         6. CONFIRMACIÓN DE ASISTENCIA (RSVP): al enviar, abre WhatsApp con un mensaje listo
+         ============================================================ -->
+    <section class="seccion seccion--alterna" id="confirmacion" aria-labelledby="titulo-confirmacion">
+      <div class="contenedor contenedor--estrecho">
+        <header class="seccion__cabecera revelar">
+          <p class="seccion__etiqueta">¿Nos acompañas?</p>
+          <h2 class="seccion__titulo" id="titulo-confirmacion">Confirmar asistencia</h2>
+          <div class="ornamento" aria-hidden="true">
+            <svg viewBox="0 0 160 16" fill="none" stroke="currentColor" stroke-width="1" focusable="false">
+              <path d="M0 8h58" opacity=".55"/>
+              <path d="M102 8h58" opacity=".55"/>
+              <circle cx="70" cy="8" r="1.6" fill="currentColor" stroke="none"/>
+              <path d="M80 2.5 85.5 8 80 13.5 74.5 8Z"/>
+              <circle cx="90" cy="8" r="1.6" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
+          <p class="seccion__descripcion">Tu presencia es nuestro mejor regalo. Por favor, confirma tu asistencia antes del 1 de marzo de 2027.</p>
+        </header>
+
+        <!-- novalidate: la validación se hace con JavaScript para mostrar mensajes propios -->
+        <form class="formulario revelar" id="formulario-rsvp" novalidate>
+
+          <!-- Nombre del invitado -->
+          <div class="campo">
+            <label class="campo__etiqueta" for="nombre">Nombre completo</label>
+            <input class="campo__control" type="text" id="nombre" name="nombre" autocomplete="name" placeholder="Ej.: María Pérez González" required aria-describedby="error-nombre">
+            <p class="campo__error" id="error-nombre" hidden>Por favor, escribe tu nombre para poder confirmar.</p>
+          </div>
+
+          <!-- Asistencia: dos opciones tipo pastilla con botones de radio accesibles -->
+          <fieldset class="campo campo--grupo">
+            <legend class="campo__etiqueta">¿Podrás asistir?</legend>
+            <div class="opciones">
+              <label class="opcion">
+                <input type="radio" name="asistencia" value="si" checked>
+                <span class="opcion__texto">Sí, allí estaré</span>
+              </label>
+              <label class="opcion">
+                <input type="radio" name="asistencia" value="no">
+                <span class="opcion__texto">No podré asistir</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Número de personas: selector con botones − y + (se oculta si el invitado no asiste) -->
+          <div class="campo" id="campo-personas">
+            <label class="campo__etiqueta" for="personas">Número de personas <span class="campo__opcional">(incluyéndote)</span></label>
+            <div class="selector-numero">
+              <button type="button" class="selector-numero__boton" data-accion="restar" aria-label="Quitar una persona">−</button>
+              <input class="selector-numero__campo" type="number" id="personas" name="personas" value="1" min="1" max="10" inputmode="numeric" autocomplete="off">
+              <button type="button" class="selector-numero__boton" data-accion="sumar" aria-label="Añadir una persona">+</button>
+            </div>
+          </div>
+
+          <!-- Mensaje opcional para los novios -->
+          <div class="campo">
+            <label class="campo__etiqueta" for="mensaje">Mensaje para los novios <span class="campo__opcional">(opcional)</span></label>
+            <textarea class="campo__control" id="mensaje" name="mensaje" rows="3" maxlength="240" placeholder="Escríbenos unas palabras si lo deseas…"></textarea>
+          </div>
+
+          <button class="boton boton--dorado" type="submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M21.5 2.5 10.8 13.2"/>
+              <path d="M21.5 2.5 14.7 21.5l-3.9-8.3-8.3-3.9L21.5 2.5Z"/>
+            </svg>
+            Confirmar por WhatsApp
+          </button>
+
+          <p class="formulario__aviso">Al confirmar se abrirá WhatsApp con tu mensaje listo para enviar.</p>
+          <p class="formulario__estado" id="estado-formulario" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+
+  </main>
+
+  <!-- ============================================================
+       PIE DE PÁGINA
+       ============================================================ -->
+  <footer class="pie">
+    <div class="contenedor">
+      <p class="pie__monograma" aria-hidden="true">C<span>&amp;</span>D</p>
+      <p class="pie__texto">Carlos &amp; Dianik</p>
+      <p class="pie__fecha">11 de marzo de 2027 · Bayamo, Cuba</p>
+      <p class="pie__gracias">Gracias por acompañarnos en el día más feliz de nuestras vidas.</p>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       REPRODUCTOR DE MÚSICA FLOTANTE (esquina inferior derecha)
+       - Un clic reproduce o pausa la música.
+       - Sustituye "placeholder.mp3" por tu canción (mismo nombre o cambia el atributo src).
+       ============================================================ -->
+  <aside class="reproductor" aria-label="Reproductor de música">
+    <button type="button" class="reproductor__boton" id="boton-musica" data-estado="pausada" aria-label="Música de fondo" aria-pressed="false">
+      <!-- Icono de nota musical (visible cuando la música está en pausa) -->
+      <svg class="reproductor__icono reproductor__icono--nota" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M9 18V5l11-2v13"/>
+        <circle cx="6" cy="18" r="3"/>
+        <circle cx="17" cy="16" r="3"/>
+      </svg>
+      <!-- Icono de pausa (visible mientras suena la música) -->
+      <svg class="reproductor__icono reproductor__icono--pausa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+        <rect x="6" y="5" width="4" height="14" rx="1"/>
+        <rect x="14" y="5" width="4" height="14" rx="1"/>
+      </svg>
+      <span class="reproductor__etiqueta" aria-hidden="true">Música</span>
+    </button>
+
+    <!-- Región en vivo para anunciar errores de audio a lectores de pantalla -->
+    <span class="solo-lectores" id="estado-musica" role="status"></span>
+
+    <!-- preload="none": el archivo solo se descarga cuando el invitado pulsa o interactúa -->
+ <!--    <audio id="audio-fondo" src="placeholder.mp3" loop preload="none" hidden></audio>
+   -->
+     <audio id="audio-fondo" loop>
+        <source src="assets/music/musica.mp3" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+  
+  </aside>
+
+</body>
+</html>

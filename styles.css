@@ -1,0 +1,1485 @@
+/* ==========================================================================
+   Invitación de boda · Carlos & Dianik · 11 de marzo de 2027 · Bayamo, Cuba
+   Hoja de estilos principal — CSS3 puro, enfoque Mobile-First
+   --------------------------------------------------------------------------
+   Índice:
+     1. Variables del sistema de diseño
+     2. Reinicio y estilos base
+     3. Utilidades y componentes comunes (contenedor, secciones, botones)
+     4. Encabezado y navegación
+     5. Portada (Hero)
+     6. Cuenta regresiva
+     7. Cronograma (línea de tiempo)
+     8. Código de vestimenta y paleta de colores
+     9. Ubicación y mapa
+    10. Formulario de confirmación (RSVP)
+    11. Pie de página
+    12. Reproductor de música flotante
+    13. Animaciones de aparición y movimiento reducido
+   ========================================================================== */
+
+/* ==========================================================================
+   1. VARIABLES DEL SISTEMA DE DISEÑO
+   Cambia aquí los colores, las fuentes y los espaciados para personalizar todo.
+   ========================================================================== */
+:root {
+  /* --- Paleta "Luxury Minimalist" --- */
+  --color-fondo: #FAFAFA;            /* Blanco hueso: fondo principal */
+  --color-fondo-alterno: #F5F1E9;    /* Marfil suave: secciones alternas */
+  --color-superficie: #FFFFFF;       /* Tarjetas y formularios */
+  --color-texto: #333333;            /* Gris carbón: texto principal */
+  --color-texto-suave: #6E6A63;      /* Gris cálido: textos secundarios (contraste AA) */
+  --color-carbon: #22211F;           /* Carbón profundo: pie de página y reproductor */
+  --color-dorado: #C5A059;           /* Dorado champán: bordes, líneas e iconos */
+  --color-dorado-claro: #D4AF37;     /* Dorado luminoso: acentos sobre fondos oscuros */
+  --color-dorado-display: #A8853F;   /* Dorado para textos grandes sobre fondo claro */
+  --color-dorado-oscuro: #8A6A2F;    /* Dorado oscuro: textos pequeños sobre fondo claro (AA) */
+  --color-borde: #E7E1D6;            /* Bordes y separadores */
+  --color-error: #A13D2D;            /* Mensajes de error */
+  --color-tinta-oscura: #1F1E1C;     /* Texto oscuro sobre botones dorados */
+
+  /* --- Tipografías --- */
+  --fuente-titulos: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+  --fuente-cuerpo: 'Montserrat', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+
+  /* --- Tamaños tipográficos fluidos (se adaptan al ancho de pantalla) --- */
+  --texto-etiqueta: 0.76rem;
+  --texto-pequeno: 0.875rem;
+  --texto-base: 1rem;
+  --texto-grande: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
+  --texto-titulo: clamp(2.1rem, 1.55rem + 2.6vw, 3.4rem);
+  --texto-nombres: clamp(3.2rem, 1.2rem + 10.5vw, 7.5rem);
+
+  /* --- Espaciado --- */
+  --espaciado-1: 0.5rem;
+  --espaciado-2: 1rem;
+  --espaciado-3: 1.5rem;
+  --espaciado-4: 2.5rem;
+  --espaciado-seccion: clamp(4.5rem, 3rem + 6vw, 8rem);
+
+  /* --- Medidas y efectos --- */
+  --ancho-contenedor: 1120px;
+  --ancho-estrecho: 680px;
+  --altura-encabezado: 64px;
+  --radio-boton: 999px;
+  --radio-campo: 2px;
+  --transicion: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  --sombra-suave: 0 24px 60px -32px rgba(34, 33, 31, 0.35);
+}
+
+/* En pantallas grandes el encabezado es un poco más alto */
+@media (min-width: 768px) {
+  :root {
+    --altura-encabezado: 76px;
+  }
+}
+
+/* ==========================================================================
+   2. REINICIO Y ESTILOS BASE
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+/* El atributo hidden siempre oculta el elemento, aunque tenga display definido */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;                       /* Desplazamiento suave al pulsar los enlaces internos */
+  scroll-padding-top: var(--altura-encabezado);  /* Evita que el encabezado fijo tape los títulos */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--fuente-cuerpo);
+  font-size: var(--texto-base);
+  line-height: 1.7;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img,
+svg,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fuente-titulos);
+  font-weight: 500;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background-color: rgba(197, 160, 89, 0.3);
+}
+
+/* Anillo de foco visible y accesible para navegación con teclado */
+:focus-visible {
+  outline: 2px solid var(--color-dorado-oscuro);
+  outline-offset: 3px;
+}
+
+/* Enlace para saltar directamente al contenido (visible solo al enfocarlo) */
+.saltar-enlace {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  font-size: var(--texto-pequeno);
+  font-weight: 500;
+  color: #FFFFFF;
+  background-color: var(--color-carbon);
+  border-radius: 2px;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+
+.saltar-enlace:focus {
+  top: 1rem;
+}
+
+/* Texto solo visible para lectores de pantalla */
+.solo-lectores {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   3. UTILIDADES Y COMPONENTES COMUNES
+   ========================================================================== */
+
+/* Contenedor centrado con margen lateral fluido */
+.contenedor {
+  width: min(100% - 2.5rem, var(--ancho-contenedor));
+  margin-inline: auto;
+}
+
+.contenedor--estrecho {
+  width: min(100% - 2.5rem, var(--ancho-estrecho));
+}
+
+/* Cada sección respira con un espaciado vertical generoso */
+.seccion {
+  position: relative;
+  padding-block: var(--espaciado-seccion);
+}
+
+/* Fondo marfil para alternar el ritmo visual de las secciones */
+.seccion--alterna {
+  background-color: var(--color-fondo-alterno);
+  border-block: 1px solid var(--color-borde);
+}
+
+/* Cabecera común de sección: etiqueta, título, ornamento y descripción */
+.seccion__cabecera {
+  max-width: 40rem;
+  margin: 0 auto clamp(2.5rem, 2rem + 3vw, 4.25rem);
+  text-align: center;
+}
+
+.seccion__etiqueta {
+  margin-bottom: 0.9rem;
+  padding-left: 0.32em;                 /* Compensa el espacio extra de la última letra */
+  font-size: var(--texto-etiqueta);
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-dorado-oscuro);
+}
+
+.seccion__titulo {
+  font-size: var(--texto-titulo);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--color-texto);
+}
+
+.seccion__descripcion {
+  margin-top: 1.25rem;
+  font-size: var(--texto-grande);
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--color-texto-suave);
+}
+
+/* Ornamento decorativo: diamante con puntos y dos líneas finas */
+.ornamento {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+  color: var(--color-dorado);
+}
+
+.ornamento svg {
+  width: 150px;
+  height: 16px;
+}
+
+/* --- Botones --- */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1.05rem 2.2rem;
+  font-family: var(--fuente-cuerpo);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: var(--radio-boton);
+  cursor: pointer;
+  transition: background-color var(--transicion), color var(--transicion),
+    border-color var(--transicion), box-shadow var(--transicion), transform var(--transicion);
+}
+
+.boton svg {
+  flex-shrink: 0;
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+/* Botón principal dorado (Confirmar por WhatsApp) */
+.boton--dorado {
+  width: 100%;
+  background: linear-gradient(135deg, var(--color-dorado-claro) 0%, var(--color-dorado) 100%);
+  color: var(--color-tinta-oscura);
+  box-shadow: 0 14px 30px -14px rgba(138, 106, 47, 0.8);
+}
+
+.boton--dorado:hover {
+  background: var(--color-carbon);
+  color: var(--color-dorado-claro);
+  box-shadow: 0 16px 34px -14px rgba(34, 33, 31, 0.6);
+  transform: translateY(-1px);
+}
+
+.boton--dorado:active {
+  transform: translateY(0);
+}
+
+/* Botón pequeño y perfilado (acceso rápido "Confirmar" del encabezado) */
+.boton--pequeno {
+  padding: 0.65rem 1.2rem;
+  font-size: 0.64rem;
+  letter-spacing: 0.18em;
+  color: var(--color-dorado-oscuro);
+  background-color: transparent;
+  border-color: rgba(197, 160, 89, 0.8);
+}
+
+.boton--pequeno:hover {
+  color: var(--color-tinta-oscura);
+  background-color: var(--color-dorado);
+  border-color: var(--color-dorado);
+}
+
+/* ==========================================================================
+   4. ENCABEZADO Y NAVEGACIÓN
+   ========================================================================== */
+.encabezado {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  height: var(--altura-encabezado);
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* La clase .encabezado--visible la añade el JavaScript al bajar por la página */
+.encabezado--visible {
+  background-color: rgba(250, 250, 250, 0.9);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom-color: var(--color-borde);
+  box-shadow: 0 10px 30px -24px rgba(34, 33, 31, 0.5);
+}
+
+.encabezado__interior {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.monograma {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.12em;
+  font-family: var(--fuente-titulos);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: var(--color-texto);
+  text-decoration: none;
+}
+
+.monograma__y {
+  font-size: 0.9em;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-dorado-display);
+}
+
+/* La navegación solo se muestra en pantallas grandes; en móvil basta el botón Confirmar */
+.navegacion {
+  display: none;
+}
+
+.navegacion__lista {
+  display: flex;
+  gap: 2.1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.navegacion__lista a {
+  position: relative;
+  display: inline-block;
+  padding: 0.35rem 0;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-texto);
+  transition: color var(--transicion);
+}
+
+/* Subrayado dorado que crece de izquierda a derecha al pasar el cursor */
+.navegacion__lista a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background-color: var(--color-dorado);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transicion);
+}
+
+.navegacion__lista a:hover {
+  color: var(--color-dorado-oscuro);
+}
+
+.navegacion__lista a:hover::after,
+.navegacion__lista a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+@media (min-width: 900px) {
+  .navegacion {
+    display: block;
+  }
+}
+
+/* ==========================================================================
+   5. PORTADA (HERO)
+   ========================================================================== */
+.portada {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--altura-encabezado) + 2rem) 1.5rem 3rem;
+  overflow: hidden;
+  text-align: center;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 80% 55% at 50% -5%, rgba(212, 175, 55, 0.16), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 50% 105%, rgba(197, 160, 89, 0.12), transparent 70%),
+    var(--color-fondo);
+}
+
+/* Marco fino dorado alrededor de toda la portada */
+.portada::before {
+  content: "";
+  position: absolute;
+  inset: clamp(0.75rem, 2.2vw, 1.75rem);
+  z-index: -1;
+  border: 1px solid rgba(197, 160, 89, 0.4);
+  pointer-events: none;
+}
+
+/* Halo dorado suave detrás de los nombres */
+.portada::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -2;
+  width: min(70vw, 520px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.14), transparent 62%);
+  transform: translate(-50%, -55%);
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+.portada__contenido {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 1000px;
+}
+
+.portada__ornamento {
+  margin: 0 0 1.4rem;
+}
+
+.portada__antetitulo {
+  margin-bottom: 1.25rem;
+  padding-left: 0.42em;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--color-dorado-oscuro);
+}
+
+/* Nombres de los novios: en móvil se apilan en columna; desde 600px van en una sola línea */
+.portada__nombres {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: var(--texto-nombres);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  color: var(--color-texto);
+}
+
+.portada__y {
+  margin: 0.04em 0;
+  font-size: 0.72em;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--color-dorado-display);
+}
+
+@media (min-width: 600px) {
+  .portada__nombres {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    column-gap: 0.26em;
+  }
+
+  .portada__y {
+    margin: 0;
+    font-size: 0.62em;
+  }
+}
+
+/* Fecha con dos líneas doradas a los lados */
+.portada__fecha {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  width: min(100%, 440px);
+  margin-top: 2rem;
+}
+
+.portada__fecha time {
+  font-size: clamp(0.85rem, 0.78rem + 0.5vw, 1.05rem);
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  white-space: nowrap;
+  color: var(--color-texto);
+}
+
+.portada__linea {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-dorado));
+}
+
+.portada__linea:last-child {
+  background: linear-gradient(90deg, var(--color-dorado), transparent);
+}
+
+.portada__lugar {
+  margin-top: 0.9rem;
+  padding-left: 0.34em;
+  font-size: 0.74rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+}
+
+.portada__frase {
+  max-width: 30rem;
+  margin-top: 2rem;
+  font-family: var(--fuente-titulos);
+  font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.6rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-texto-suave);
+}
+
+/* Botón "Desliza hacia abajo" con borde dorado y flecha animada */
+.boton--deslizar {
+  margin-top: clamp(2rem, 4vh, 3.25rem);
+  padding: 0.95rem 1.9rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  color: var(--color-texto);
+  background-color: rgba(255, 255, 255, 0.55);
+  border-color: rgba(197, 160, 89, 0.75);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.boton--deslizar:hover {
+  background-color: rgba(197, 160, 89, 0.14);
+  border-color: var(--color-dorado);
+  box-shadow: 0 12px 30px -16px rgba(138, 106, 47, 0.7);
+}
+
+.portada__flecha {
+  width: 0.95rem !important;
+  height: 0.95rem !important;
+  animation: flotar-flecha 1.8s ease-in-out infinite;
+}
+
+@keyframes flotar-flecha {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+/* ==========================================================================
+   6. CUENTA REGRESIVA
+   ========================================================================== */
+.cuenta {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 780px;
+  margin-inline: auto;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  box-shadow: var(--sombra-suave);
+}
+
+/* Segundo marco interior, muy fino, para dar sensación de invitación impresa */
+.cuenta::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(197, 160, 89, 0.28);
+  pointer-events: none;
+}
+
+.cuenta__bloque {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: clamp(1.25rem, 3vw, 2.5rem) 0.25rem;
+}
+
+/* Separador vertical entre bloques */
+.cuenta__bloque + .cuenta__bloque::before {
+  content: "";
+  position: absolute;
+  top: 22%;
+  bottom: 22%;
+  left: 0;
+  width: 1px;
+  background-color: var(--color-borde);
+}
+
+.cuenta__numero {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(2rem, 1.1rem + 5.2vw, 4rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums lining-nums; /* Evita que los números "bailen" al cambiar */
+  line-height: 1;
+  color: var(--color-dorado-display);
+}
+
+.cuenta__unidad {
+  font-size: clamp(0.58rem, 0.52rem + 0.25vw, 0.7rem);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+}
+
+.cuenta__mensaje {
+  min-height: 1.6em;
+  margin-top: 1.75rem;
+  font-family: var(--fuente-titulos);
+  font-size: 1.3rem;
+  font-style: italic;
+  text-align: center;
+  color: var(--color-dorado-oscuro);
+}
+
+/* ==========================================================================
+   7. CRONOGRAMA (LÍNEA DE TIEMPO VERTICAL)
+   En móvil: línea a la izquierda. Desde 860px: línea centrada y contenido alternado.
+   ========================================================================== */
+.linea-tiempo {
+  position: relative;
+  max-width: 420px;
+  margin-inline: auto;
+  padding: 0;
+  list-style: none;
+}
+
+.linea-tiempo__item {
+  position: relative;
+  padding-bottom: 3.25rem;
+  padding-left: 4.25rem;
+}
+
+.linea-tiempo__item:last-child {
+  padding-bottom: 0;
+}
+
+/* Segmento de línea que une el marcador de este momento con el del siguiente.
+   El último elemento no la dibuja para que la línea termine justo en su marcador. */
+.linea-tiempo__item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 1.4rem;                 /* Centro del marcador (2.8rem de alto) */
+  bottom: -1.4rem;             /* Llega hasta el centro del marcador siguiente */
+  left: 1.4rem;
+  width: 1px;
+  background: linear-gradient(180deg, var(--color-dorado), rgba(197, 160, 89, 0.45));
+}
+
+/* Marcador circular con icono minimalista */
+.linea-tiempo__marcador {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  color: var(--color-dorado-oscuro);
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-dorado);
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px var(--color-fondo); /* Tapa la línea por detrás del círculo */
+}
+
+.linea-tiempo__marcador svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.linea-tiempo__hora {
+  display: inline-block;
+  font-family: var(--fuente-titulos);
+  font-size: clamp(1.9rem, 1.5rem + 1.4vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--color-dorado-display);
+}
+
+.linea-tiempo__titulo {
+  margin-top: 0.45rem;
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-texto);
+}
+
+.linea-tiempo__texto {
+  margin-top: 0.45rem;
+  font-size: 0.93rem;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--color-texto-suave);
+}
+
+/* Escritorio: la línea pasa por el centro y los momentos alternan izquierda/derecha */
+@media (min-width: 860px) {
+  .linea-tiempo {
+    max-width: 920px;
+  }
+
+  .linea-tiempo__item {
+    width: 50%;
+    padding-right: 3.5rem;
+    padding-bottom: 3.75rem;
+    padding-left: 0;
+    text-align: right;
+  }
+
+  .linea-tiempo__item:nth-child(even) {
+    margin-left: 50%;
+    padding-right: 0;
+    padding-left: 3.5rem;
+    text-align: left;
+  }
+
+  /* El elemento impar ocupa la mitad izquierda: su borde derecho (100 %) es el centro de la línea */
+  .linea-tiempo__item:not(:last-child)::before {
+    left: 100%;
+  }
+
+  .linea-tiempo__marcador {
+    right: -1.4rem;
+    left: auto;
+  }
+
+  .linea-tiempo__item:nth-child(even) .linea-tiempo__marcador {
+    right: auto;
+    left: -1.4rem;
+  }
+
+  /* El elemento par empieza justo en el centro: su borde izquierdo (0) es el centro de la línea */
+  .linea-tiempo__item:nth-child(even):not(:last-child)::before {
+    left: 0;
+  }
+}
+
+/* ==========================================================================
+   8. CÓDIGO DE VESTIMENTA Y PALETA DE COLORES
+   ========================================================================== */
+.vestimenta__rejilla {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+.vestimenta__tarjeta {
+  position: relative;
+  padding: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem);
+  text-align: center;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  transition: transform var(--transicion), box-shadow var(--transicion), border-color var(--transicion);
+}
+
+/* Marco interior dorado muy discreto */
+.vestimenta__tarjeta::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(197, 160, 89, 0.25);
+  pointer-events: none;
+}
+
+.vestimenta__tarjeta:hover {
+  border-color: rgba(197, 160, 89, 0.55);
+  box-shadow: var(--sombra-suave);
+  transform: translateY(-4px);
+}
+
+.vestimenta__icono {
+  display: grid;
+  place-items: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  margin: 0 auto 1.4rem;
+  color: var(--color-dorado-oscuro);
+  border: 1px solid var(--color-dorado);
+  border-radius: 50%;
+}
+
+.vestimenta__icono svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.vestimenta__tarjeta h3 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--color-texto);
+}
+
+.vestimenta__tarjeta p {
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--color-texto-suave);
+}
+
+@media (min-width: 680px) {
+  .vestimenta__rejilla {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+}
+
+/* Paleta de tonos sugeridos */
+.paleta {
+  margin-top: clamp(3rem, 5vw, 4.5rem);
+  text-align: center;
+}
+
+.paleta__titulo {
+  padding-left: 0.3em;
+  font-family: var(--fuente-cuerpo);
+  font-size: var(--texto-etiqueta);
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-dorado-oscuro);
+}
+
+.paleta__nota {
+  margin-top: 0.7rem;
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--color-texto-suave);
+}
+
+.paleta__lista {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem 1.75rem;
+  max-width: 760px;
+  margin: 1.75rem auto 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.paleta__elemento {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: 5rem;
+}
+
+/* Círculo de color: el tono llega desde el atributo style="--tono: #HEX" del HTML */
+.paleta__muestra {
+  width: 2.9rem;
+  height: 2.9rem;
+  background-color: var(--tono);
+  border: 1px solid rgba(34, 33, 31, 0.12);
+  border-radius: 50%;
+  outline: 1px solid var(--color-borde);
+  outline-offset: 4px;
+  box-shadow: 0 8px 18px -10px rgba(34, 33, 31, 0.45);
+}
+
+.paleta__nombre {
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+}
+
+/* ==========================================================================
+   9. UBICACIÓN Y MAPA
+   ========================================================================== */
+.ubicacion__contenido {
+  max-width: 880px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.ubicacion__lugar {
+  font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-texto);
+}
+
+.ubicacion__direccion {
+  margin-top: 0.6rem;
+  font-size: 0.76rem;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  line-height: 2;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+}
+
+.ubicacion__mapa {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  margin-top: 2.5rem;
+  overflow: hidden;
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  box-shadow: var(--sombra-suave);
+}
+
+/* Marco dorado superpuesto al mapa (no bloquea la interacción con el mapa) */
+.ubicacion__mapa::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  z-index: 1;
+  border: 1px solid rgba(197, 160, 89, 0.45);
+  pointer-events: none;
+}
+
+/* Filtro sepia suave para que el mapa armonice con la paleta dorada */
+.ubicacion__mapa iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: grayscale(1) sepia(0.18) contrast(0.98) brightness(1.02);
+}
+
+@media (min-width: 720px) {
+  .ubicacion__mapa {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+.ubicacion__acciones {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2.25rem;
+}
+
+/* Botón perfilado con borde dorado (Cómo llegar) */
+.boton--perfilado {
+  color: var(--color-dorado-oscuro);
+  background-color: transparent;
+  border-color: rgba(197, 160, 89, 0.85);
+}
+
+.boton--perfilado:hover {
+  color: var(--color-tinta-oscura);
+  background-color: var(--color-dorado);
+  border-color: var(--color-dorado);
+  box-shadow: 0 14px 30px -16px rgba(138, 106, 47, 0.8);
+  transform: translateY(-1px);
+}
+
+.ubicacion__nota {
+  font-size: 0.8rem;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: var(--color-texto-suave);
+}
+
+/* ==========================================================================
+   10. FORMULARIO DE CONFIRMACIÓN (RSVP)
+   ========================================================================== */
+.formulario {
+  display: grid;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 5vw, 3.25rem);
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  box-shadow: var(--sombra-suave);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* El fieldset (grupo de radios) se comporta como bloque para evitar rarezas con <legend> */
+.campo--grupo {
+  display: block;
+}
+
+.campo__etiqueta {
+  display: block;
+  padding: 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--color-texto);
+}
+
+.campo__opcional {
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  color: var(--color-texto-suave);
+}
+
+.campo__control {
+  width: 100%;
+  padding: 0.95rem 1rem;
+  font-family: var(--fuente-cuerpo);
+  font-size: 1rem;               /* 16px: evita el zoom automático en iOS al enfocar */
+  line-height: 1.5;
+  color: var(--color-texto);
+  background-color: #FCFBF8;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-campo);
+  transition: border-color var(--transicion), box-shadow var(--transicion), background-color var(--transicion);
+}
+
+textarea.campo__control {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.campo__control::placeholder {
+  color: #8E897F;
+  opacity: 1;
+}
+
+.campo__control:hover {
+  border-color: #CFC6B4;
+}
+
+.campo__control:focus {
+  background-color: #FFFFFF;
+  border-color: var(--color-dorado-oscuro);
+  box-shadow: 0 0 0 4px rgba(197, 160, 89, 0.22);
+}
+
+/* Estado de error del campo (lo activa el JavaScript) */
+.campo--error .campo__control {
+  border-color: var(--color-error);
+}
+
+.campo__error {
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-error);
+}
+
+/* --- Opciones de asistencia (radios con aspecto de pastilla) --- */
+.opciones {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.7rem;
+}
+
+@media (min-width: 520px) {
+  .opciones {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.opcion {
+  position: relative;
+  display: flex;
+  cursor: pointer;
+}
+
+/* El radio real se oculta visualmente pero sigue siendo accesible con teclado y lectores */
+.opcion input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  clip-path: inset(50%);
+}
+
+.opcion__texto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.95rem 1rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-align: center;
+  color: var(--color-texto);
+  background-color: #FCFBF8;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-campo);
+  transition: border-color var(--transicion), background-color var(--transicion), box-shadow var(--transicion);
+}
+
+/* Punto del botón de radio */
+.opcion__texto::before {
+  content: "";
+  flex-shrink: 0;
+  width: 0.7rem;
+  height: 0.7rem;
+  background-color: transparent;
+  border: 1px solid #B7AE9C;
+  border-radius: 50%;
+  transition: background-color var(--transicion), border-color var(--transicion), box-shadow var(--transicion);
+}
+
+.opcion:hover .opcion__texto {
+  border-color: var(--color-dorado);
+}
+
+/* Opción seleccionada */
+.opcion input:checked + .opcion__texto {
+  background-color: rgba(197, 160, 89, 0.14);
+  border-color: var(--color-dorado-oscuro);
+  box-shadow: inset 0 0 0 1px var(--color-dorado-oscuro);
+}
+
+.opcion input:checked + .opcion__texto::before {
+  background-color: var(--color-dorado-oscuro);
+  border-color: var(--color-dorado-oscuro);
+  box-shadow: inset 0 0 0 2px #FCFBF8;
+}
+
+/* Foco visible sobre la pastilla cuando se navega con teclado */
+.opcion input:focus-visible + .opcion__texto {
+  outline: 2px solid var(--color-dorado-oscuro);
+  outline-offset: 2px;
+}
+
+/* --- Selector de número de personas (− 1 +) --- */
+.selector-numero {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: stretch;
+  width: fit-content;
+  background-color: #FCFBF8;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-campo);
+  transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+
+.selector-numero:focus-within {
+  border-color: var(--color-dorado-oscuro);
+  box-shadow: 0 0 0 4px rgba(197, 160, 89, 0.22);
+}
+
+.selector-numero__boton {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  min-height: 3rem;
+  padding: 0;
+  font-family: var(--fuente-cuerpo);
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--color-dorado-oscuro);
+  background-color: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: background-color var(--transicion), color var(--transicion);
+}
+
+.selector-numero__boton:hover {
+  color: var(--color-texto);
+  background-color: rgba(197, 160, 89, 0.16);
+}
+
+.selector-numero__campo {
+  width: 3.6rem;
+  padding: 0.5rem 0;
+  font-family: var(--fuente-titulos);
+  font-size: 1.4rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--color-texto);
+  background-color: transparent;
+  border: 0;
+  border-right: 1px solid var(--color-borde);
+  border-left: 1px solid var(--color-borde);
+  border-radius: 0;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Oculta las flechas nativas del input numérico (usamos nuestros botones − y +) */
+.selector-numero__campo::-webkit-outer-spin-button,
+.selector-numero__campo::-webkit-inner-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+/* El anillo de foco lo dibuja el contenedor con :focus-within */
+.selector-numero__campo:focus-visible {
+  outline: none;
+}
+
+.formulario__aviso {
+  margin-top: -0.6rem;
+  font-size: 0.78rem;
+  font-weight: 300;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--color-texto-suave);
+}
+
+.formulario__estado {
+  min-height: 1.4em;
+  margin-top: -0.6rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--color-dorado-oscuro);
+}
+
+.formulario__estado--error {
+  color: var(--color-error);
+}
+
+/* ==========================================================================
+   11. PIE DE PÁGINA
+   ========================================================================== */
+.pie {
+  position: relative;
+  padding: clamp(3.5rem, 6vw, 5.5rem) 0 7rem; /* Espacio inferior extra para el botón de música */
+  overflow: hidden;
+  text-align: center;
+  color: #D9D4C8;
+  background-color: var(--color-carbon);
+}
+
+/* Línea dorada que se desvanece en los extremos, en el borde superior del pie */
+.pie::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(60%, 420px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-dorado), transparent);
+  transform: translateX(-50%);
+}
+
+.pie__monograma {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(2.4rem, 2rem + 2vw, 3.2rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--color-dorado-claro);
+}
+
+.pie__monograma span {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.pie__texto {
+  margin-top: 1.1rem;
+  padding-left: 0.3em;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #BDB6A6;
+}
+
+.pie__fecha {
+  margin-top: 0.5rem;
+  font-family: var(--fuente-titulos);
+  font-size: 1.15rem;
+  font-style: italic;
+  color: #E9E3D5;
+}
+
+.pie__gracias {
+  margin-top: 1.75rem;
+  font-size: 0.78rem;
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  line-height: 1.7;
+  color: #A39C8D;
+}
+
+/* ==========================================================================
+   12. REPRODUCTOR DE MÚSICA FLOTANTE
+   ========================================================================== */
+.reproductor {
+  position: fixed;
+  right: clamp(1rem, 3vw, 1.75rem);
+  bottom: clamp(1rem, 3vw, 1.75rem);
+  z-index: 60;
+}
+
+.reproductor__boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-width: 3.3rem;
+  height: 3.3rem;
+  padding: 0 1rem;
+  color: var(--color-dorado-claro);
+  background-color: var(--color-carbon);
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  border-radius: var(--radio-boton);
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  transition: transform var(--transicion), background-color var(--transicion), box-shadow var(--transicion), color var(--transicion);
+}
+
+.reproductor__boton:hover {
+  background-color: #2E2C29;
+  transform: translateY(-2px);
+}
+
+.reproductor__boton:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Sobre el pie oscuro el anillo de foco usa el dorado claro para mantener el contraste */
+.reproductor__boton:focus-visible {
+  outline-color: var(--color-dorado-claro);
+}
+
+.reproductor__icono {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* Por defecto se muestra la nota; mientras suena se muestra la pausa */
+.reproductor__icono--pausa {
+  display: none;
+}
+
+.reproductor__boton[data-estado="reproduciendo"] .reproductor__icono--nota {
+  display: none;
+}
+
+.reproductor__boton[data-estado="reproduciendo"] .reproductor__icono--pausa {
+  display: block;
+}
+
+/* En móvil solo se ve el icono; desde 480px se añade la etiqueta de texto */
+.reproductor__etiqueta {
+  display: none;
+  font-family: var(--fuente-cuerpo);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 480px) {
+  .reproductor__etiqueta {
+    display: inline;
+  }
+
+  .reproductor__boton {
+    padding: 0 1.2rem 0 1rem;
+  }
+}
+
+/* Pulso dorado alrededor del botón mientras la música suena */
+.reproductor__boton[data-estado="reproduciendo"] {
+  animation: latido-musica 2.4s ease-in-out infinite;
+}
+
+@keyframes latido-musica {
+  0%,
+  100% {
+    box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.55), 0 0 0 0 rgba(197, 160, 89, 0.5);
+  }
+  50% {
+    box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.55), 0 0 0 10px rgba(197, 160, 89, 0);
+  }
+}
+
+/* ==========================================================================
+   13. ANIMACIONES DE APARICIÓN AL DESPLAZAR Y MOVIMIENTO REDUCIDO
+   Solo se aplican si <html> tiene la clase "js" (añadida en el <head>).
+   La clase .visible la coloca el JavaScript con IntersectionObserver.
+   ========================================================================== */
+.js .revelar {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.9s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.js .revelar.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Respeta la preferencia del sistema de reducir el movimiento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .js .revelar {
+    opacity: 1;
+    transform: none;
+  }
+}
