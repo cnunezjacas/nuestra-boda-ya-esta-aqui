@@ -32,7 +32,7 @@ const CONFIGURACION = {
    * Ejemplo para Cuba: 53 (país) + 5XXXXXXX (móvil) → "5351234567".
    * ⚠️ SUSTITUYE este número de ejemplo por el número real de los novios.
    */
-  telefonoWhatsapp: '+5356410296',
+  telefonoWhatsapp: '+5354433141',
 
   /** Nombres que aparecen dentro del mensaje de WhatsApp. */
   nombresNovios: 'Carlos y Dianik'
